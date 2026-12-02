@@ -1,10 +1,20 @@
 version: 2
+
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: "cron"
+      cronjob: "55 8 1 * *"
+      timezone: "America/Los_Angeles"
+
 updates:
   - package-ecosystem: "bundler"
     directory: "/"
-    schedule:
-      interval: "monthly"
-  - package-ecosystem: github-actions
+    allow:
+      - dependency-type: "all"
+    patterns: ["*"]
+    multi-ecosystem-group: "all-dependencies"
+  - package-ecosystem: "github-actions"
     directory: "/"
-    schedule:
-      interval: monthly
+    patterns: ["*"]
+    multi-ecosystem-group: "all-dependencies"
